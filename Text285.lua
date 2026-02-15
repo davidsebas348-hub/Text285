@@ -1,3 +1,16 @@
+-- =========================
+-- TOGGLE LAVASH AUTO PROMPT
+-- =========================
+
+if _G.LAVASH_AUTO then
+	_G.LAVASH_AUTO = false
+	print("Lavash Auto: OFF")
+	return
+end
+
+_G.LAVASH_AUTO = true
+print("Lavash Auto: ON")
+
 local workspace = game:GetService("Workspace")
 
 local function findLavashPrompt()
@@ -12,20 +25,19 @@ local function findLavashPrompt()
 	end
 end
 
+-- Loop controlado
 task.spawn(function()
-	while true do
+	while _G.LAVASH_AUTO do
 		local prompt = findLavashPrompt()
 		
 		if prompt then
-			-- Forzar Enabled en true
 			prompt.Enabled = true
 			
-			-- Activarlo
 			pcall(function()
 				fireproximityprompt(prompt)
 			end)
 		end
 		
-		task.wait(2) -- ⬅ cada 2 segundos
+		task.wait(2) -- cada 2 segundos
 	end
 end)
